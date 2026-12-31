@@ -155,7 +155,7 @@ export default function PowerPage() {
           <div className="flex items-center space-x-2">
             <Zap className="h-5 w-5 text-amber-500 shrink-0" />
             <h3 className="text-xs sm:text-sm font-bold text-gray-400 uppercase tracking-wide">
-              Gelombang Tren Daya test (Realtime)
+              Gelombang Tren Daya  (Realtime)
             </h3>
           </div>
 

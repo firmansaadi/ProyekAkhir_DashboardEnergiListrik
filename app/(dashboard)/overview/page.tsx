@@ -193,7 +193,7 @@ export default function OverviewPage() {
               {metric.label}
             </p>
 
-            {/* Angka Utama (Diperbesar menjadi text-4xl & lebih tegas) */}
+            {/* Angka Utama */}
             <div className="flex items-baseline space-x-2 mt-3">
               <strong className="font-digital text-6xl font-black text-gray-950 tracking-wider">
                 {Number(metric.value || 0).toFixed(2)}
@@ -203,7 +203,7 @@ export default function OverviewPage() {
               </span>
             </div>
 
-            {/* Rincian Per Fasa (A-B-C / AB-BC-AC) — Diperbesar & dipertebal */}
+            {/* Rincian Per Fasa (A-B-C / AB-BC-AC)  */}
             {metric.phases && (
               <div className="grid grid-cols-3 gap-2.5 mt-4 pt-3.5 border-t border-gray-200">
                 {metric.phases.map((phase) => (
@@ -214,7 +214,7 @@ export default function OverviewPage() {
                     <span className="block text-xs font-extrabold text-slate-600 uppercase mb-0.5">
                       {phase.label}
                     </span>
-                    <span className="font-digital block text-3xl font-black text-gray-950 tracking-wide">
+                    <span className="font-digital block text-sm sm:text-lg font-bold text-gray-950 tracking-normal sm:tracking-wide">
                       {Number(phase.value || 0).toFixed(2)}
                     </span>
                   </div>

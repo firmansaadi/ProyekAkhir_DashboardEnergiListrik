@@ -341,13 +341,13 @@ export default function DashboardLayout({
       </aside>
 
       {/* 2. MAIN CONTENT CONTAINER (Kanan) */}
-      <div className="flex-1 flex flex-col overflow-hidden">
+      <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
         {/* Top Status Bar */}
-        <header className="h-14 bg-sidebar-bg text-white px-6 flex items-center justify-between shadow-md z-10">
-          <div className="flex items-center space-x-6 text-sm font-semibold">
-            <div className="flex items-center space-x-2 bg-black/20 px-3 py-1 rounded-full">
+        <header className="min-h-14 bg-sidebar-bg text-white px-3 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2 shadow-md z-10">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-4 text-xs sm:text-sm font-semibold">
+            <div className="flex items-center space-x-2 bg-black/20 px-2.5 sm:px-3 py-1 rounded-full">
               <span
-                className={`h-2.5 w-2.5 rounded-full ${
+                className={`h-2 w-2 sm:h-2.5 sm:w-2.5 rounded-full shrink-0 ${
                   dbStatus === "CONNECTED"
                     ? "bg-emerald-400 animate-pulse"
                     : dbStatus === "CONNECTING"
@@ -367,32 +367,38 @@ export default function DashboardLayout({
                 <>
                   <span className="opacity-40"> | </span>
                   <span className="flex items-center space-x-1 text-emerald-300 tabular-nums">
-                    <Activity className="h-3.5 w-3.5" />
+                    <Activity className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
                     <span>{latencyMs}</span>
                   </span>
                 </>
               )}
             </div>
 
-            <div className="opacity-90">#1</div>
-            <div className="uppercase tracking-wider text-xs bg-white/10 px-2 py-0.5 rounded">
-              WORKSHOP
+            <div className="flex items-center gap-1.5">
+              <span className="opacity-90 text-xs">#1</span>
+              <span className="uppercase tracking-wider text-[10px] sm:text-xs bg-white/15 px-2 py-0.5 rounded">
+                WORKSHOP
+              </span>
             </div>
           </div>
 
-          <div className="flex items-center space-x-4 text-xs opacity-90">
-            <div className="flex items-center space-x-3">
+          <div className="flex items-center gap-2.5 sm:gap-4 text-xs ml-auto">
+            <div className="hidden md:flex items-center space-x-1.5 opacity-90">
               <Clock10Icon className="h-3.5 w-3.5 text-sky-300" />
               <span>{dateTime} WIB</span>
             </div>
-            <div className="flex items-center space-x-1">
-              <Sun className="h-4 w-4 text-yellow-300" />
-              <span>{weather.temp}°C</span>
+
+            <div className="flex items-center gap-2 opacity-90 text-[11px] sm:text-xs">
+              <span className="flex items-center gap-1">
+                <Sun className="h-3.5 w-3.5 text-yellow-300" />
+                <span>{weather.temp}°C</span>
+              </span>
+              <span className="hidden sm:inline">⚡ {weather.wind}m/s</span>
             </div>
-            <div>⚡ {weather.wind}m/s</div>
+
             {/* Lencana Nama Pengguna Aktif */}
-            <div className="flex items-center gap-2.5 pl-3 pr-3.5 py-1.5 rounded-xl bg-slate-100 border border-slate-200 shadow-xs">
-              <div className="w-7 h-7 rounded-full bg-[#436ca9] flex items-center justify-center text-white text-xs font-bold uppercase shrink-0">
+            <div className="flex items-center gap-2 pl-2 pr-2 sm:pr-3 py-1 rounded-xl bg-slate-100 border border-slate-200 shadow-xs">
+              <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-[#436ca9] flex items-center justify-center text-white text-xs font-bold uppercase shrink-0">
                 {userSession.username ? userSession.username.charAt(0) : "U"}
               </div>
               <div className="hidden sm:block text-left leading-tight">
@@ -401,11 +407,12 @@ export default function DashboardLayout({
                 </p>
               </div>
             </div>
+
           </div>
         </header>
 
         {/* Halaman Konten Dinamis */}
-        <main className="flex-1 overflow-y-auto p-6">{children}</main>
+        <main className="flex-1 overflow-y-auto p-3.5 sm:p-6">{children}</main>
       </div>
 
       {/*3. Pop Up Alarm */}
