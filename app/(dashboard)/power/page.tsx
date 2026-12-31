@@ -149,19 +149,39 @@ export default function PowerPage() {
       </div>
 
       {/* Line Chart Container */}
-      <div className="bg-white p-6 rounded-xl border border-gray-100 shadow-sm">
-        <div className="flex items-center space-x-2 mb-6">
-          <Zap className="h-5 w-5 text-amber-500" />
-          <h3 className="text-sm font-bold text-gray-400 uppercase tracking-wide">
-            Gelombang Tren Daya (Realtime)
-          </h3>
+      <div className="bg-white p-4 sm:p-6 rounded-xl border border-gray-100 shadow-sm">
+        {/* Header Card + Legenda Responsif (Aman di Layar HP) */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+          <div className="flex items-center space-x-2">
+            <Zap className="h-5 w-5 text-amber-500 shrink-0" />
+            <h3 className="text-xs sm:text-sm font-bold text-gray-400 uppercase tracking-wide">
+              Gelombang Tren Daya test (Realtime)
+            </h3>
+          </div>
+
+          {/* Legenda Custom: Otomatis turun baris jika layar HP sempit */}
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs font-semibold text-gray-700">
+            <div className="flex items-center gap-1.5">
+              <span className="h-2.5 w-2.5 rounded-full bg-[#3b82f6] shrink-0" />
+              <span>Active (W)</span>
+            </div>
+            <div className="flex items-center gap-1.5">
+              <span className="h-2.5 w-2.5 rounded-full bg-[#ef4444] shrink-0" />
+              <span>Apparent (VA)</span>
+            </div>
+            <div className="flex items-center gap-1.5">
+              <span className="h-2.5 w-2.5 rounded-full bg-[#10b981] shrink-0" />
+              <span>Reactive (VAR)</span>
+            </div>
+          </div>
         </div>
 
-        <div className="h-[340px] w-full">
+        {/* Kontainer Grafik Wajib Memiliki Tinggi Eksplisit (h-64 / sm:h-80) */}
+        <div className="h-64 sm:h-80 w-full">
           <ResponsiveContainer width="100%" height="100%">
             <LineChart
               data={chartData}
-              margin={{ top: 10, right: 20, left: 0, bottom: 5 }}
+              margin={{ top: 10, right: 12, left: -12, bottom: 5 }}
             >
               <CartesianGrid
                 strokeDasharray="3 3"
@@ -170,12 +190,12 @@ export default function PowerPage() {
               />
               <XAxis
                 dataKey="time"
-                tick={{ fontSize: 11, fill: "#9ca3af" }}
+                tick={{ fontSize: 10, fill: "#9ca3af" }}
                 axisLine={false}
                 tickLine={false}
               />
               <YAxis
-                tick={{ fontSize: 11, fill: "#94a3b8" }}
+                tick={{ fontSize: 10, fill: "#94a3b8" }}
                 axisLine={false}
                 tickLine={false}
               />
@@ -186,12 +206,6 @@ export default function PowerPage() {
                   boxShadow: "0 4px 12px rgba(0,0,0,0.08)",
                   fontSize: "12px",
                 }}
-              />
-              <Legend
-                verticalAlign="top"
-                height={36}
-                iconType="circle"
-                wrapperStyle={{ fontSize: "12px", fontWeight: 600 }}
               />
               <Line
                 type="monotone"
@@ -226,13 +240,13 @@ export default function PowerPage() {
       </div>
 
       {/* Grid Informasi Tambahan */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div className="bg-white p-5 rounded-xl border border-gray-100 flex items-center justify-between shadow-sm">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+        <div className="bg-white p-5 rounded-xl border border-gray-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
           <div>
             <p className="text-xs font-bold text-gray-400 uppercase tracking-wider">
               STATUS POWER FACTOR AKTUAL
             </p>
-            <div className="flex items-baseline space-x-2 mt-3">
+            <div className="flex items-baseline space-x-2 mt-2 sm:mt-3">
               <strong className="text-3xl font-black text-gray-900 tabular-nums">
                 {realtimeMetric.power_factor.toFixed(2)}
               </strong>
@@ -241,7 +255,7 @@ export default function PowerPage() {
           </div>
 
           <span
-            className={`px-3.5 py-1.5 rounded-lg text-xs font-bold ${
+            className={`self-start sm:self-center px-3.5 py-1.5 rounded-lg text-xs font-bold ${
               isPfGood
                 ? "bg-emerald-50 text-emerald-600 border border-emerald-200"
                 : "bg-amber-50 text-amber-600 border border-amber-200"
@@ -251,12 +265,12 @@ export default function PowerPage() {
           </span>
         </div>
 
-        <div className="bg-white rounded-xl p-6 shadow-sm border border-gray-100 flex items-center justify-between">
+        <div className="bg-white rounded-xl p-5 sm:p-6 shadow-sm border border-gray-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <p className="text-xs font-bold text-gray-400 uppercase tracking-wider">
               TOTAL BEBAN TERHUBUNG
             </p>
-            <div className="flex items-baseline space-x-2 mt-3">
+            <div className="flex items-baseline space-x-2 mt-2 sm:mt-3">
               <strong className="text-3xl font-black text-gray-900 tabular-nums">
                 {realtimeMetric.current.toFixed(2)}
               </strong>
@@ -265,7 +279,7 @@ export default function PowerPage() {
           </div>
 
           <span
-            className={`px-3.5 py-1.5 rounded-lg text-xs font-bold ${
+            className={`self-start sm:self-center px-3.5 py-1.5 rounded-lg text-xs font-bold ${
               isCurrentSafe
                 ? "bg-blue-50 text-blue-600 border border-blue-200"
                 : "bg-red-50 text-red-600 border border-red-200"
@@ -278,3 +292,4 @@ export default function PowerPage() {
     </div>
   );
 }
+
