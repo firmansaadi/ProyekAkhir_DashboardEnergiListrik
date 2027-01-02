@@ -8,12 +8,12 @@ import {
   YAxis,
   Tooltip,
   CartesianGrid,
-  Legend,
+
 } from "recharts";
 import { supabase } from "@/app/lib/db";
 import { useEffect, useState } from "react";
 import { Zap } from "lucide-react";
-import { time } from "console";
+
 
 interface PowerChartPoint {
   time: string;
