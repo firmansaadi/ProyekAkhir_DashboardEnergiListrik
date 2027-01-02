@@ -70,7 +70,7 @@ export default function EnergyPage() {
         .select("id, device_id, active_energy, reactive_energy, created_at")
         .gte("created_at", startDate.toISOString())
         .order("created_at", { ascending: false })
-        .limit(200);
+        .limit(500);
 
       if (!error && data) {
         const typedData = data as PowerLogRow[];
